@@ -1,23 +1,28 @@
 # Rest API
-The public part of REST API provide programmatic access to read Anee data. Only users whose profile is marked as public.
+The public part of REST API provide programmatic access to read Anee data only users whose profile is marked as public.
 
 ## Links
-+ [Project page on Github](https://github.com/anee/app)
-+ [Wiki page on Github](https://github.com/ldrahnik/anee/wiki)
-+ [Project page on Apiary](http://docs.anee.apiary.io/)
++ [Github project page](https://github.com/anee/anee)
++ [Github wiki page](https://github.com/anee/anee/wiki)
++ [API documentation](http://docs.anee.apiary.io/)
+
 
 
 # Authorization
-------------
-As identifier for public part is used route parameter `<username>`.
+---------------
 
-# Tracks [/tracks{/id}{?limit}]
-Contains a track or array of tracks.
+As identifier for public part of API is used route parameter `username`.
+
+    
+# Group Tracks
+
+## Track collection [/v1/{username}/tracks/{?limit}]
 
 + Parameters
-    + limit (number)
-
-## Retrieve [GET]
+    + limit (number, optional)
+    + username (string, required)
+    
+### Retrieve [GET]
 
 + Response 200 (application/json)
 
@@ -38,14 +43,39 @@ Contains a track or array of tracks.
                     "name": "Sevilla"
                 },
                 "place_to": {
-                    "id": ,
+                    "id": 3,
                     "name": "Granada"
                 }
-            }
+            },
+            {
+                "id": 7,
+                "distance": 0,
+                "time_inseconds": 575,
+                "max_speed": 755,
+                "date": "2015-02-11T14:23:39+01:00",
+                "pinned": true,
+                "transport": {
+                    "id": "2",
+                    "name": "cycling"
+                },
+                "place": {
+                    "id": "2",
+                    "name": "Sevilla"
+                },
+                "place_to": {
+                    "id": 3,
+                    "name": "Granada"
+                }
+            } 
         ]
+        
+## Track [/v1/{username}/tracks/{id}]
 
 + Parameters
-    + id (number)
+    + id (number, optional)
+    + username (string, required)
+    
+### Retrieve [GET]
 
 + Response 200 (application/json)
 
@@ -68,76 +98,101 @@ Contains a track or array of tracks.
                 "id": 3,
                 "name": "Granada"
             }
-        }
+        }   
         
-# Places [/places{/id}{?limit}]
-Contains a place or array of places. 
+# Group Places
+
+## Place collection [/v1/{username}/places/{?limit}]
 
 + Parameters
-    + limit (number)
-
+    + limit (number, optional)
+    + username (string, required)
+    
 ## Retrieve [GET]
 
 + Response 200 (application/json)
 
         [
             {
-                id: 2,
-                name: "Cadiz",
-                tracks: 0,
+                id: 3
+                name: "Seville"
+                tracks: 0
                 photos: 0
             },
             {
-                id: 3,
-                name: "Seville",
-                tracks: 0,
+                id: 4
+                name: "Granada"
+                tracks: 0
                 photos: 0
             }
         ]
+        
+## Place [/v1/{username}/places/{id}]
 
 + Parameters
-    + id (number)
+    + id (number, optional)
+    + username (string, required)
+    
+## Retrieve [GET]
 
 + Response 200 (application/json)
-
+        
         {
             id: 3
             name: "Seville"
             tracks: 0
             photos: 0
         }
-        
-# Photos [/photos{/id}{?limit}]
-Contains a photo or array of photos. 
+
+
+# Group Photos
+
+## Photo collection [/v1/{username}/photos/{?limit}]
 
 + Parameters
-    + limit (number)
-
+    + limit (number, optional)
+    + username (string, required)
+    
 ## Retrieve [GET]
 
 + Response 200 (application/json)
 
-        [
-            {
-                "id": 3,
-                "file_name": "example.png",
-                "date": "2015-02-11T14:41:09+01:00",
-                "place": {
-                    "id": "2",
-                    "name": "Sevilla"
-                },
-                "track": {
-                    "id": "6",
-                    "name": "Near Sevilla"
-                }
+        {
+            "id": 3,
+            "file_name": "example.png",
+            "date": "2015-02-11T14:41:09+01:00",    
+            "place": {
+                "id": "2",
+                "name": "Sevilla"
+            },
+            "track": {
+                "id": "6",
+                "name": "Near Sevilla"
             }
-        ]
+        },
+        {
+            "id": 4,
+            "file_name": "example2.png",
+            "date": "2015-02-11T14:41:09+01:00",    
+            "place": {
+                "id": "2",
+                "name": "Sevilla"
+            },
+            "track": {
+                "id": "6",
+                "name": "Near Sevilla"
+            }
+        }
+        
+## Photo [/v1/{username}/photos/{id}]
 
 + Parameters
-    + id (number)
+    + id (number, optional)
+    + username (string, required)
+    
+## Retrieve [GET]
 
 + Response 200 (application/json)
-
 
         {
             "id": 3,
@@ -152,6 +207,4 @@ Contains a photo or array of photos.
                 "name": "Near Sevilla"
             }
         }
-
-           
         
